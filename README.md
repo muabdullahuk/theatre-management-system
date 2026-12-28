@@ -15,4 +15,4 @@ python3 test_app.py
 
 ## Provenance and scope
 
-AI-assisted reconstruction of a first-year booking exercise. It maintains one seating plan in memory. The shows and users are independent lists. There is no payment handling or concurrent booking.
+Reconstruction of a first-year booking exercise. It maintains one seating plan in memory. The shows and users are independent lists. There is no payment handling or concurrent booking.
