@@ -18,3 +18,17 @@ with tempfile.TemporaryDirectory() as tmp:
         assert 'Row 1: ' + '[O]' * 11 + '[X]' in data
         assert 'Row 2: ' + '[O]' * 15 + '[X]' in data
     print('PASS: input validation, edge seats, duplicate, show, user and two snapshots')
+
+    def run_session(commands):
+        return subprocess.run(["java", str(source)], input=commands, text=True,
+                              capture_output=True, cwd=tmp, check=True, timeout=30).stdout
+
+    demo = run_session(source.with_name("demo.in").read_text())
+    assert demo.count("Purchase successful.") == 1
+    assert demo.count("Seat already taken.") == 1
+    assert demo.count("[X]" + "\nRow 2: ") == 2
+    partial = run_session("3\n  \n4\n\n1\n2\n")
+    assert partial.count("Name required.") == 2
+    assert partial.endswith("Session ended.\n")
+    assert "Purchase successful." not in partial
+    print("PASS: replay, blank names and incomplete booking")
