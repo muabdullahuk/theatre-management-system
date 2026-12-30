@@ -4,6 +4,10 @@ A console exercise in modelling state. Row one has 12 seats and row two has 16. 
 
 The regression harness drives the actual application in a temporary directory. It tries malformed input, both last seats, a duplicate reservation, a show, a user and two separate exports. Snapshots are plain text. Use fictional names only.
 
+## Check a booking by hand
+
+Run the [sample session](demo.in). The first attempt to buy seat 12 in row 1 succeeds. The second should leave the map unchanged. Row 1 ends in `[X]` after eleven open seats and all sixteen seats in row 2 remain open. Restarting the program clears both rows.
+
 ## Run locally
 
 Install a JDK (17 or later) and Python 3.11+ for the test driver. Quit with 0.
